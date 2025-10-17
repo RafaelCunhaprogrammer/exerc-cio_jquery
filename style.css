@@ -1,0 +1,162 @@
+/* ------------------------------
+   Estilo base / Reset
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+}
+
+/* ------------------------------
+   Container principal
+------------------------------ */
+main {
+  background-color: #fff;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 30px 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+main:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ------------------------------
+   Título
+------------------------------ */
+h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #182848;
+  margin-bottom: 25px;
+}
+
+/* ------------------------------
+   Formulário
+------------------------------ */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid #4b6cb7;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #182848;
+  box-shadow: 0 0 8px rgba(24, 40, 72, 0.3);
+}
+
+button {
+  background-color: #4b6cb7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #182848;
+  transform: scale(1.05);
+}
+
+/* ------------------------------
+   Lista de tarefas
+------------------------------ */
+ul {
+  list-style: none;
+  margin-top: 25px; /* garante que fique abaixo do formulário */
+  padding: 0;
+  width: 100%;
+}
+
+li {
+  background: #f5f7fa;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+li:hover {
+  background-color: #e2e8f0;
+  transform: translateX(4px);
+}
+
+li.completed {
+  text-decoration: line-through;
+  color: #999;
+  background-color: #d1d5db;
+}
+
+/* Botão de remover — inicialmente invisível */
+.btn-remover {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-left: 10px;
+  color: #e63946;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Ao passar o mouse no <li>, botão aparece */
+li:hover .btn-remover {
+  opacity: 1;
+}
+
+/* Pequena animação de hover no botão */
+.btn-remover:hover {
+  transform: scale(1.2);
+}
+
+/* ------------------------------
+   Animação de entrada
+------------------------------ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+li {
+  animation: fadeIn 0.3s ease forwards;
+}
